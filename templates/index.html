@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-3">Welcome to your <br><span class="text-primary">Family Finance Hub</span></h1>
+        <p class="lead text-muted mb-4">Manage assets, track expenses, and visualize your family's financial growth with our integrated tracker.</p>
+        <div class="d-flex gap-3">
+            <a href="/expenses" class="btn btn-primary">Add New Expense</a>
+            <a href="/reports" class="btn btn-outline-primary px-4 py-2 border-2 fw-semibold">View Analytics</a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <!-- Placeholder for a dynamic illustration -->
+        <img src="https://img.freepik.com/free-vector/account-concept-illustration_114360-399.jpg" alt="Finance Illustration" class="img-fluid rounded-5 shadow-lg" style="max-height: 400px;">
+    </div>
+</div>
+
+<div class="section-header">
+    <h2>Financial Modules</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 p-4 text-center">
+            <div class="icon-box bg-gradient-blue mx-auto">
+                <i class="bi bi-bank"></i>
+            </div>
+            <h4>Assets</h4>
+            <p class="text-muted small">Track house, land, gold, and more.</p>
+            <a href="/assets" class="btn btn-light mt-auto">Manage</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 p-4 text-center">
+            <div class="icon-box bg-gradient-green mx-auto">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+            <h4>Income</h4>
+            <p class="text-muted small">Monitor salary and business earnings.</p>
+            <a href="/income" class="btn btn-light mt-auto">Manage</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 p-4 text-center">
+            <div class="icon-box bg-gradient-orange mx-auto">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <h4>Insurance</h4>
+            <p class="text-muted small">Policies, premiums, and maturity.</p>
+            <a href="/insurance" class="btn btn-light mt-auto">Manage</a>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <div class="card h-100 p-4 text-center">
+            <div class="icon-box bg-gradient-purple mx-auto">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            <h4>Investments</h4>
+            <p class="text-muted small">Stocks, SIPs, and mutual funds.</p>
+            <a href="/investments" class="btn btn-light mt-auto">Manage</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="section-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2>Financial Analytical Reports</h2>
+        <p class="text-muted">Comprehensive summary of family finances generated via SQL queries.</p>
+    </div>
+    <button onclick="window.location.reload()" class="btn btn-outline-primary">
+        <i class="bi bi-arrow-clockwise me-2"></i>Refresh Reports
+    </button>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Top Level Stats -->
+    <div class="col-md-4">
+        <div class="card stat-card border-start border-primary border-5">
+            <div class="stat-label">Total Family Assets</div>
+            <div class="stat-val text-primary">₹{{ "{:,.2f}".format(r1) }}</div>
+            <div class="small text-muted">Wealth Portfolio</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card border-start border-success border-5">
+            <div class="stat-label">Monthly Income</div>
+            <div class="stat-val text-success">₹{{ "{:,.2f}".format(r2) }}</div>
+            <div class="small text-muted">Total Inflow</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card border-start border-danger border-5">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-val text-danger">₹{{ "{:,.2f}".format(r11) }}</div>
+            <div class="small text-muted">Total Outflow</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h4 class="mb-4">Asset & Investment Summary</h4>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <div class="fw-bold">Investment Value</div>
+                        <small class="text-muted">Report 3</small>
+                    </div>
+                    <span class="fs-5 fw-bold">₹{{ "{:,.2f}".format(r3) }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <div class="fw-bold">Insurance Premiums</div>
+                        <small class="text-muted">Report 4</small>
+                    </div>
+                    <span class="fs-5 fw-bold text-danger">₹{{ "{:,.2f}".format(r4) }}</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center py-3 bg-light rounded-3 mt-3">
+                    <div>
+                        <div class="fw-bold">Monthly Savings</div>
+                        <small class="text-muted">Report 12 (Income - Expenses)</small>
+                    </div>
+                    <span class="fs-4 fw-bold text-success">₹{{ "{:,.2f}".format(r12) }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h4 class="mb-4">Expense Breakdown</h4>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Food (R5)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r5) }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Utility (R6)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r6) }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Education (R7)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r7) }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Healthcare (R8)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r8) }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Transport (R9)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r9) }}</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 border rounded-3">
+                        <small class="text-muted">Entertainment (R10)</small>
+                        <div class="fw-bold">₹{{ "{:,.2f}".format(r10) }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 bg-dark text-white h-100">
+            <h5 class="text-accent mb-3">🔥 Highest Spending Category</h5>
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-0">{{ highest_category.category }}</h2>
+                    <p class="opacity-75 mb-0">Most significant expense</p>
+                </div>
+                <div class="text-end">
+                    <h3 class="text-danger fw-bold">₹{{ "{:,.2f}".format(highest_category.total) }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-4 bg-primary text-white h-100">
+            <h5 class="mb-3">💎 Family Net Worth</h5>
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-0">₹{{ "{:,.2f}".format(r1 + r3) }}</h2>
+                    <p class="opacity-75 mb-0">Assets + Investments</p>
+                </div>
+                <div class="icon-box bg-white text-primary mb-0">
+                    <i class="bi bi-gem"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card p-4 border-dashed">
+            <h5 class="mb-3">📊 Income vs Expense Analysis</h5>
+            {% set exp_percent = (r11 / r2 * 100) if r2 > 0 else 0 %}
+            <div class="progress mb-3" style="height: 30px; border-radius: 15px;">
+                <div class="progress-bar bg-danger" role="progressbar" style="width: {{ exp_percent }}%" aria-valuenow="{{ exp_percent }}" aria-valuemin="0" aria-valuemax="100">
+                    {{ "{:.1f}% Expenses".format(exp_percent) if exp_percent > 5 else "" }}
+                </div>
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ 100 - exp_percent }}%" aria-valuenow="{{ 100 - exp_percent }}" aria-valuemin="0" aria-valuemax="100">
+                    {{ "{:.1f}% Savings".format(100 - exp_percent) if (100 - exp_percent) > 5 else "" }}
+                </div>
+            </div>
+            <p class="text-muted small mb-0">This chart shows your total spending relative to your monthly income. A healthy target is keeping expenses below 70%.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

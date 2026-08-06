@@ -1,0 +1,71 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="section-header">
+    <h2>Income Sources</h2>
+    <p class="text-muted">Track monthly inflows from various sources.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card p-4">
+            <h4 class="mb-4">Add Income Source</h4>
+            <form action="/income" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Source Name</label>
+                    <input type="text" name="source_name" class="form-control" placeholder="e.g. Monthly Salary" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Income Type</label>
+                    <select name="source_type" class="form-select" required>
+                        <option value="Salary">Salary</option>
+                        <option value="Business">Business</option>
+                        <option value="Rental Income">Rental Income</option>
+                        <option value="Interest Income">Interest Income</option>
+                        <option value="Dividend Income">Dividend Income</option>
+                        <option value="Pension">Pension</option>
+                        <option value="Freelancing">Freelancing</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Monthly Income (₹)</label>
+                    <input type="number" step="0.01" name="monthly_income" class="form-control" placeholder="0.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Add Income</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h4 class="mb-4">Income Records</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Source</th>
+                            <th>Type</th>
+                            <th>Monthly Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if income %}
+                            {% for item in income %}
+                            <tr>
+                                <td class="fw-bold">{{ item.source_name }}</td>
+                                <td class="text-muted">{{ item.source_type }}</td>
+                                <td class="text-success fw-semibold">₹{{ "{:,.2f}".format(item.monthly_income) }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted">No income sources listed.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

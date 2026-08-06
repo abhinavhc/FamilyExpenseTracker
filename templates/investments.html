@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="section-header">
+    <h2>Investments</h2>
+    <p class="text-muted">Track your capital growth over time.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card p-4">
+            <h4 class="mb-4">Add Investment</h4>
+            <form action="/investents" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Investment Name</label>
+                    <input type="text" name="investment_name" class="form-control" placeholder="e.g. NIFTY 50 Index" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Type</label>
+                    <input type="text" name="investment_type" class="form-control" placeholder="e.g. Mutual Fund / Equity" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Amount Invested (₹)</label>
+                    <input type="number" step="0.01" name="amount_invested" class="form-control" placeholder="0.00" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Current Value (₹)</label>
+                    <input type="number" step="0.01" name="current_value" class="form-control" placeholder="0.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Record Investment</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card p-4">
+            <h4 class="mb-4">Investment Portfolio</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Invested</th>
+                            <th>Current Value</th>
+                            <th>Gain/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if investments %}
+                            {% for item in investments %}
+                            {% set gain = item.current_value - item.amount_invested %}
+                            <tr>
+                                <td class="fw-bold">{{ item.investment_name }}</td>
+                                <td class="text-muted">{{ item.investment_type }}</td>
+                                <td>₹{{ "{:,.2f}".format(item.amount_invested) }}</td>
+                                <td class="text-primary fw-semibold">₹{{ "{:,.2f}".format(item.current_value) }}</td>
+                                <td class="{{ 'text-success' if gain >= 0 else 'text-danger' }} fw-bold">
+                                    {{ '+' if gain > 0 else '' }}₹{{ "{:,.2f}".format(gain) }}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">Portfolio is empty. Start investing!</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
